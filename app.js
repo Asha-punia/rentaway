@@ -89,6 +89,6 @@ app.use((err, req, res, next) => {
     res.status(status).render("err.ejs", {message});
 });
 
-app.listen(8080, () => {
-    console.log("Listening on port : 8080");
+app.listen((process.env.PORT || 8080), () => {
+    console.log(`Listening on port : ${process.env.PORT || 8080}`);
 });
