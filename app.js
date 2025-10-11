@@ -81,14 +81,14 @@ app.get("/", (req, res) => {
     res.send("Server is running successfully!");
 });
 //Error Handling Middleware
-app.all("/*name", (req, res, next) => {
+app.all("*", (req, res, next) => {
     next(new ExpressError(404, "Page Not Found!"));
 });
 app.use((err, req, res, next) => {
     let {status = 500, message="Something went wrong!"} = err;
     res.status(status).render("err.ejs", {message});
 });
-
-app.listen((process.env.PORT || 8080), () => {
-    console.log(`Listening on port : ${process.env.PORT || 8080}`);
+const PORT = process.env.PORT || 8080;
+app.listen(PORT, () => {
+    console.log(`Listening on port : ${PORT}`);
 });
