@@ -60,7 +60,6 @@ const sessionOptions = {
 
 app.use(session(sessionOptions));
 app.use(flash());
-
 app.use(passport.initialize());
 app.use(passport.session());
 passport.use(new LocalStrategy(User.authenticate()));
@@ -77,11 +76,12 @@ app.use((req, res, next) => {
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
 app.use("/", userRouter);
+
 app.get("/", (req, res) => {
-    res.send("Server is running successfully!");
+    res.send("working!");
 });
-//Error Handling Middleware
-app.all("*", (req, res, next) => {
+// Error Handling Middleware
+app.all("/{*splat}", (req, res, next) => {
     next(new ExpressError(404, "Page Not Found!"));
 });
 app.use((err, req, res, next) => {

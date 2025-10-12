@@ -1,6 +1,5 @@
 const express = require("express");
-const router = express.Router();
-const Listing = require("../models/listing.js");
+const router = express.Router({mergeParams: true});
 const wrapAsync = require("../utils/wrapAsync.js");
 const listingController = require("../controllers/listings.js");
 const {isLoggedIn, isOwner, validateListing} = require("../middleware");
@@ -9,12 +8,12 @@ const {storage} = require("../cloudConfig.js");
 const upload = multer({ storage });
 
 
-// //logger
-// router.use("/",(req, res, next) => {
-//     req.time = new Date(Date.now()).toString();
-//     console.log(req.method, req.hostname, req.path, req.time);
-//     next();
-// });
+//logger
+router.use("/",(req, res, next) => {
+    req.time = new Date(Date.now()).toString();
+    console.log(req.method, req.hostname, req.path, req.time);
+    next();
+});
 
 router
     .route("/")
