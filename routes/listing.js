@@ -7,14 +7,6 @@ const multer  = require('multer');
 const {storage} = require("../cloudConfig.js");
 const upload = multer({ storage });
 
-
-//logger
-router.use("/",(req, res, next) => {
-    req.time = new Date(Date.now()).toString();
-    console.log(req.method, req.hostname, req.path, req.time);
-    next();
-});
-
 router
     .route("/")
     .get(wrapAsync(listingController.index))

@@ -5,10 +5,6 @@ const wrapAsync = require("../utils/wrapAsync");
 const passport = require("passport");
 const {saveRedirectUrl} = require("../middleware.js");
 const userController = require("../controllers/users.js");
-// const ExpressError = require("../utils/ExpressError.js");
-// router.get("/", (req, res) => {
-//     res.send("Server is running successfully!");
-// });
 router
     .route("/signup")
     .get(userController.renderSignupForm)
