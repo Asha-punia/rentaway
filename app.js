@@ -84,6 +84,7 @@ app.get("/", async(req, res) => {
         const allListings = await Listing.find({});
         console.log("Successfully fetched listings!")
         res.render("listings/index.ejs", { allListings });
+        console.log("Successfully render ejs template");
     }catch(e) {
         console.error("error in root route handler : ", e);
     }
