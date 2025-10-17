@@ -79,8 +79,14 @@ app.use("/listings/:id/reviews", reviewRouter);
 app.use("/", userRouter);
 
 app.get("/", async(req, res) => {
-    const allListings = await Listing.find({});
-    res.render("listings/index.ejs", { allListings });
+    console.log("root route handler called!");
+    try {
+        const allListings = await Listing.find({});
+        console.log("Successfully fetched listings!")
+        res.render("listings/index.ejs", { allListings });
+    }catch(e) {
+        console.error("error in root route handler : ", e);
+    }
 });
 // Error Handling Middleware
 app.all("/{*splat}", (req, res, next) => {
