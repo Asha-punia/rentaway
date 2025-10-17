@@ -80,7 +80,7 @@ app.use("/", userRouter);
 
 app.get("/", async(req, res) => {
     const allListings = await Listing.find({});
-    res.render("./listings/index.ejs", { allListings });
+    res.render("listings/index.ejs", { allListings });
 });
 // Error Handling Middleware
 app.all("/{*splat}", (req, res, next) => {
